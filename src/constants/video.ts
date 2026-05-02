@@ -1,0 +1,16 @@
+export const VIDEO_WIDTH = 1920;
+export const VIDEO_HEIGHT = 1080;
+export const VIDEO_FPS = 30;
+
+export const OPENING_FRAMES = VIDEO_FPS * 3;
+export const LIST_STATIC_FRAMES = VIDEO_FPS * 6;
+export const LIST_HOLD_FRAMES = VIDEO_FPS * 3;
+export const SPOTLIGHT_FRAMES_PER_VIDEO = VIDEO_FPS * 5;
+export const ENDING_FRAMES = VIDEO_FPS * 5;
+
+export const GRID_COLUMNS = 4;
+export const GRID_VISIBLE_ROWS = 4;
+export const GRID_GAP = 28;
+export const GRID_SIDE_PADDING = 72;
+export const GRID_TOP_PADDING = 118;
+export const GRID_CARD_HEIGHT = 204;

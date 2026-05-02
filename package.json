@@ -1,0 +1,22 @@
+{
+  "name": "youtube-manager",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare:data": "node scripts/prepare-data.mjs youtube_results.csv",
+    "preview": "npm run prepare:data && remotion studio src/index.ts",
+    "render": "npm run prepare:data && remotion render src/index.ts SakadoYouTubeDigest out/sakado-youtube-digest.mp4 --codec h264 --pixel-format yuv420p"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.279",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.279"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "typescript": "^5.6.3"
+  }
+}
