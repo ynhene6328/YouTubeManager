@@ -1,6 +1,6 @@
 import {Composition} from 'remotion';
 import data from './data/videos.generated.json';
-import {SakadoYouTubeDigest} from './compositions/SakadoYouTubeDigest';
+import {SakamichiYouTubeDigest} from './compositions/SakamichiYouTubeDigest';
 import {VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH} from './constants/video';
 import {getTimeline} from './utils/timeline';
 import {PreparedData} from './utils/types';
@@ -12,8 +12,8 @@ const timeline = getTimeline(preparedData.videos.length);
 export const Root = () => {
   return (
     <Composition
-      id="SakadoYouTubeDigest"
-      component={SakadoYouTubeDigest}
+      id="SakamichiYouTubeDigest"
+      component={SakamichiYouTubeDigest}
       durationInFrames={timeline.totalFrames}
       fps={VIDEO_FPS}
       width={VIDEO_WIDTH}

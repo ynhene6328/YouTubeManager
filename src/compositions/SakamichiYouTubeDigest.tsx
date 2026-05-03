@@ -10,7 +10,7 @@ type Props = {
   data: PreparedData;
 };
 
-export const SakadoYouTubeDigest = ({data}: Props) => {
+export const SakamichiYouTubeDigest = ({data}: Props) => {
   const timeline = getTimeline(data.videos.length);
   const spotlightStart = timeline.openingFrames + timeline.listFrames;
   const endingStart = spotlightStart + timeline.spotlightFrames;
