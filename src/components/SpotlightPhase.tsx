@@ -28,7 +28,7 @@ export const SpotlightPhase = ({videos, targetPeriod}: Props) => {
   if (!video) {
     return (
       <AbsoluteFill className="spotlightEmpty">
-        <div>表示対象のLong動画がありません</div>
+        <div>表示対象の動画がありません</div>
       </AbsoluteFill>
     );
   }

@@ -40,7 +40,7 @@ export const ListingPhase = ({videos, durationInFrames}: Props) => {
           <p className="eyebrow">Latest Uploads</p>
           <h1>投稿動画一覧</h1>
         </div>
-        <div className="phaseCount">{videos.length} Long videos</div>
+        <div className="phaseCount">{videos.length} videos</div>
       </header>
 
       <div className="gridViewport">
