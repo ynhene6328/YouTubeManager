@@ -124,7 +124,8 @@ def main():
     session = requests.Session()
     
     results = []
-    threshold_date = datetime.now(timezone.utc) - timedelta(days=DAYS_BACK)
+    target_date = datetime.now(timezone.utc)
+    threshold_date = target_date - timedelta(days=DAYS_BACK)
 
     try:
         with open(INPUT_CSV, 'r', encoding='utf-8') as f:
@@ -174,7 +175,7 @@ def main():
                 stop_loop = False
                 for item in pl_response.get('items', []):
                     pub_at = datetime.strptime(item['snippet']['publishedAt'], '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=timezone.utc)
-                    if pub_at >= threshold_date:
+                    if target_date >= pub_at and pub_at >= threshold_date:
                         video_ids.append(item['contentDetails']['videoId'])
                     else:
                         stop_loop = True
@@ -194,6 +195,10 @@ def main():
                 ).execute()
 
                 for v_item in v_response.get('items', []):
+                    # 公開予定（プレミア公開の待機中など）の未公開動画をスキップする
+                    if v_item['snippet'].get('liveBroadcastContent') == 'upcoming':
+                        continue
+
                     video_id = v_item['id']
                     # 時間で判定してから /shorts/ URL存在確認
                     v_type = get_video_type(v_item['contentDetails'], video_id, session)
