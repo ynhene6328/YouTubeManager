@@ -46,6 +46,8 @@ export const SpotlightPhase = ({videos, targetPeriod}: Props) => {
             <dd>{formatViews(video.viewCount)}</dd>
             <dt>Published</dt>
             <dd>{formatPublishedDate(video.publishedAt)}</dd>
+            <dt>Link</dt>
+            <dd className="descriptionGuide">動画リンクは概要欄に記載しています</dd>
           </dl>
         </aside>
 

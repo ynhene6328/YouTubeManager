@@ -264,6 +264,12 @@
   line-height: 1.2;
 }
 
+.spotlightInfo .descriptionGuide {
+  color: #3d4756;
+  font-size: 30px;
+  line-height: 1.35;
+}
+
 .spotlightPeriod {
   position: absolute;
   right: 72px;
