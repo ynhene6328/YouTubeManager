@@ -8,9 +8,11 @@ export const LIST_HOLD_FRAMES = VIDEO_FPS * 3;
 export const SPOTLIGHT_FRAMES_PER_VIDEO = VIDEO_FPS * 5;
 export const ENDING_FRAMES = VIDEO_FPS * 5;
 
-export const GRID_COLUMNS = 4;
+export const FADE_FRAMES = VIDEO_FPS;
+
+export const GRID_COLUMNS = 3;
 export const GRID_VISIBLE_ROWS = 4;
 export const GRID_GAP = 28;
 export const GRID_SIDE_PADDING = 72;
-export const GRID_TOP_PADDING = 118;
+export const GRID_TOP_PADDING = 0;
 export const GRID_CARD_HEIGHT = 204;

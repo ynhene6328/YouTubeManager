@@ -1,5 +1,6 @@
 import {interpolate, useCurrentFrame} from 'remotion';
 import {
+  FADE_FRAMES,
   GRID_CARD_HEIGHT,
   GRID_COLUMNS,
   GRID_GAP,
@@ -27,9 +28,13 @@ export const ListingPhase = ({videos, durationInFrames}: Props) => {
         extrapolateRight: 'clamp'
       })
     : 0;
+  const opacity = interpolate(frame, [0, FADE_FRAMES], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp'
+  });
 
   return (
-    <div className="phaseShell">
+    <div className="phaseShell" style={{opacity}}>
       <header className="phaseHeader">
         <div>
           <p className="eyebrow">Latest Uploads</p>

@@ -15,7 +15,7 @@ export const Ending = ({channels}: Props) => {
     <AbsoluteFill className="ending">
       <div className="endingContent" style={{opacity}}>
         <p className="eyebrow">Channels</p>
-        <h2>調査対象チャンネル</h2>
+        <h2>チャンネル一覧</h2>
         <div className="channelList">
           {channels.length > 0 ? channels.map((channel) => <span key={channel}>{channel}</span>) : <span>対象チャンネルなし</span>}
         </div>

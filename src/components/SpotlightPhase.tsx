@@ -1,14 +1,15 @@
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import {SPOTLIGHT_FRAMES_PER_VIDEO} from '../constants/video';
-import {formatViews, getRankingVideos} from '../utils/format';
+import {formatPublishedDate, formatViews, getRankingVideos} from '../utils/format';
 import {VideoItem} from '../utils/types';
 import {VideoThumbnail} from './VideoThumbnail';
 
 type Props = {
   videos: VideoItem[];
+  targetPeriod: string;
 };
 
-export const SpotlightPhase = ({videos}: Props) => {
+export const SpotlightPhase = ({videos, targetPeriod}: Props) => {
   const frame = useCurrentFrame();
   const rankedAscending = getRankingVideos(videos);
   const index = Math.min(rankedAscending.length - 1, Math.floor(frame / SPOTLIGHT_FRAMES_PER_VIDEO));
@@ -35,11 +36,6 @@ export const SpotlightPhase = ({videos}: Props) => {
   return (
     <AbsoluteFill className="spotlight">
       <div className="spotlightContent" style={{opacity, transform: `translateY(${translateY}px)`}}>
-        <section className="spotlightLeft">
-          <VideoThumbnail className="spotlightThumbnail" src={video.thumbnailPublicPath} title={video.title} />
-          <h2 className="spotlightTitle">{video.title}</h2>
-        </section>
-
         <aside className="spotlightInfo">
           <p className="eyebrow">Most Viewed</p>
           <div className="rankLabel">No.{rank}</div>
@@ -48,9 +44,17 @@ export const SpotlightPhase = ({videos}: Props) => {
             <dd>{video.channelName}</dd>
             <dt>Views</dt>
             <dd>{formatViews(video.viewCount)}</dd>
+            <dt>Published</dt>
+            <dd>{formatPublishedDate(video.publishedAt)}</dd>
           </dl>
         </aside>
+
+        <section className="spotlightMedia">
+          <VideoThumbnail className="spotlightThumbnail" src={video.thumbnailPublicPath} title={video.title} />
+          <h2 className="spotlightTitle">{video.title}</h2>
+        </section>
       </div>
+      {targetPeriod ? <div className="spotlightPeriod">{targetPeriod}</div> : null}
     </AbsoluteFill>
   );
 };
