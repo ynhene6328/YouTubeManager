@@ -6,7 +6,9 @@
   "scripts": {
     "prepare:data": "node scripts/prepare-data.mjs youtube_results.csv",
     "preview": "npm run prepare:data && remotion studio src/index.ts",
-    "render": "npm run prepare:data && remotion render src/index.ts SakamichiYouTubeDigest out/sakamichi-youtube-digest.mp4 --codec h264 --pixel-format yuv420p"
+    "render": "npm run prepare:data && remotion render src/index.ts SakamichiYouTubeDigest out/sakamichi-youtube-digest.mp4 --codec h264 --pixel-format yuv420p",
+    "thumbnail": "npm run prepare:data && remotion still src/index.ts Thumbnail out/thumbnail.png --image-format=png",
+    "build:weekly": "powershell -ExecutionPolicy Bypass -File scripts/run-weekly.ps1"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.279",
