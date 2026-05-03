@@ -51,17 +51,31 @@ def get_channel_id(youtube, url):
             return response['items'][0]['id']
     return None
 
-def get_video_type(content_details):
+def get_video_type(content_details, video_id, session):
     """
-    動画の長さ（3分=180秒以内）のみでShorts/Longを判定
+    動画の長さ（3分=180秒以内）でフィルタリング後、
+    /shorts/ URLの存在確認でShorts判定
     """
     duration_str = content_details.get('duration', 'PT0S')
     duration = isodate.parse_duration(duration_str).total_seconds()
     
-    if duration <= 180:
-        return "Shorts推測（3分以下）"
-    else:
+    # 3分以上はLong
+    if duration > 180:
         return "Long"
+    
+    # 3分以内の場合、/shorts/ URLが存在するか確認
+    try:
+        response = session.head(
+            f"https://www.youtube.com/shorts/{video_id}",
+            allow_redirects=False,
+            timeout=5
+        )
+        is_shorts = response.status_code == 200
+        return "Short" if is_shorts else "Long"
+    except requests.exceptions.RequestException:
+        # YouTubeの仕様変更の可能性があるため警告を出力して停止する
+        logger.warning(f"Shorts判定に失敗: {video_id} - YouTubeの仕様変更の可能性があります。")
+        return "Unknown"
 
 def ensure_thumbnail_cache_dir():
     """サムネイルキャッシュディレクトリを作成"""
@@ -180,9 +194,9 @@ def main():
                 ).execute()
 
                 for v_item in v_response.get('items', []):
-                    # 時間のみで判定
-                    v_type = get_video_type(v_item['contentDetails'])
                     video_id = v_item['id']
+                    # 時間で判定してから /shorts/ URL存在確認
+                    v_type = get_video_type(v_item['contentDetails'], video_id, session)
                     
                     # サムネイル取得
                     thumbnail_path = download_thumbnail(video_id, session)
@@ -213,6 +227,6 @@ def main():
         print(f"完了: {len(results)}件の動画情報を {OUTPUT_CSV} に保存しました。")
     else:
         print("対象となる動画は見つかりませんでした。")
-
+    
 if __name__ == "__main__":
     main()
