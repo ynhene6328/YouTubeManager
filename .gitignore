@@ -4,5 +4,9 @@ public/thumbnails/
 public/music/
 cache/
 data/
+music/
+temp/
+
+__pycache__/
 
 .env
