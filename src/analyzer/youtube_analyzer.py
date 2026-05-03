@@ -207,6 +207,7 @@ def main():
                     thumbnail_path = download_thumbnail(video_id, session)
                     
                     results.append({
+                        'チャンネルURL': channel_url,
                         'チャンネル名': v_item['snippet']['channelTitle'],
                         '動画URL': f"https://www.youtube.com/watch?v={video_id}",
                         'タイトル': v_item['snippet']['title'],

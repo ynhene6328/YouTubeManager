@@ -5,6 +5,7 @@ import {
   LIST_HOLD_FRAMES,
   LIST_STATIC_FRAMES,
   OPENING_FRAMES,
+  RANKING_INTRO_FRAMES,
   SPOTLIGHT_FRAMES_PER_VIDEO,
   VIDEO_FPS
 } from '../constants/video';
@@ -24,14 +25,16 @@ export const getListFrames = (videoCount: number) => {
 export const getTimeline = (videoCount: number): Timeline => {
   const openingFrames = OPENING_FRAMES;
   const listFrames = getListFrames(videoCount);
+  const rankingIntroFrames = videoCount > 0 ? RANKING_INTRO_FRAMES : 0;
   const spotlightFrames = videoCount * SPOTLIGHT_FRAMES_PER_VIDEO;
   const endingFrames = ENDING_FRAMES;
 
   return {
     openingFrames,
     listFrames,
+    rankingIntroFrames,
     spotlightFrames,
     endingFrames,
-    totalFrames: openingFrames + listFrames + spotlightFrames + endingFrames
+    totalFrames: openingFrames + listFrames + rankingIntroFrames + spotlightFrames + endingFrames
   };
 };

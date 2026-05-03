@@ -173,10 +173,30 @@
 }
 
 .spotlight,
-.spotlightEmpty {
+.spotlightEmpty,
+.rankingIntro {
   align-items: center;
   justify-content: center;
   background: #fbfbfa;
+}
+
+.rankingIntroContent {
+  text-align: center;
+}
+
+.rankingIntroContent h2 {
+  margin: 0;
+  color: #111827;
+  font-size: 74px;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.rankingIntroPeriod {
+  margin-top: 28px;
+  color: #697386;
+  font-size: 34px;
+  font-weight: 900;
 }
 
 .spotlightContent {
