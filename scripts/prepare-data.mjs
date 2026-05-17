@@ -30,8 +30,6 @@ const loadProfile = (profileName) => {
     channelsCsv: path.resolve(projectRoot, raw.channelsCsv ?? `profiles/${profileName}/channels.csv`),
     title: raw.title ?? '',
     subtitle: raw.subtitle ?? '',
-    thumbnailTitle: raw.thumbnailTitle ?? '',
-    thumbnailSubtitle: raw.thumbnailSubtitle ?? '',
     descriptionHeader: raw.descriptionHeader ?? '',
     outputDir: path.resolve(projectRoot, raw.outputDir ?? `out/${profileName}`)
   };
@@ -48,7 +46,6 @@ const csvInputPath = inputPath ?? path.resolve(projectRoot, 'youtube_results.csv
 
 const outputDir = path.join(projectRoot, 'src', 'data');
 const outputPath = path.join(outputDir, 'videos.generated.json');
-const descriptionOutputPath = path.join(profile.outputDir, 'description.txt');
 const thumbnailOutputDir = path.join(projectRoot, 'public', 'thumbnails');
 const musicSourcePath = path.join(projectRoot, 'music', 'Morning.mp3');
 const musicOutputDir = path.join(projectRoot, 'public', 'music');
@@ -193,24 +190,44 @@ const formatPeriodDate = (value) => {
   return `${year}/${month}/${day}`;
 };
 
+/**
+ * 期間フォルダ名用の日付文字列を生成する（YYYY-MM-DD形式）。
+ */
+const formatPeriodFolderDate = (value) => {
+  const date = new Date(value);
+  const parts = new Intl.DateTimeFormat('ja-JP', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    timeZone: 'Asia/Tokyo'
+  }).formatToParts(date);
+
+  const year = parts.find((part) => part.type === 'year')?.value ?? '';
+  const month = parts.find((part) => part.type === 'month')?.value ?? '';
+  const day = parts.find((part) => part.type === 'day')?.value ?? '';
+  return `${year}-${month}-${day}`;
+};
+
 const getTargetPeriod = (videos) => {
   const timestamps = videos
     .map((video) => Date.parse(video.publishedAt))
     .filter((timestamp) => Number.isFinite(timestamp));
 
   if (timestamps.length === 0) {
-    return {start: '', end: '', label: ''};
+    return {start: '', end: '', label: '', folderName: ''};
   }
 
   const start = new Date(Math.min(...timestamps)).toISOString();
   const end = new Date(Math.max(...timestamps)).toISOString();
   const startLabel = formatPeriodDate(start);
   const endLabel = formatPeriodDate(end);
+  const folderName = `${formatPeriodFolderDate(start)}_${formatPeriodFolderDate(end)}`;
 
   return {
     start: startLabel,
     end: endLabel,
-    label: `${startLabel} - ${endLabel}`
+    label: `${startLabel} - ${endLabel}`,
+    folderName
   };
 };
 
@@ -313,17 +330,23 @@ const channelUrls = Object.fromEntries(
 );
 const targetPeriod = getTargetPeriod(videos);
 const bgmPublicPath = copyBgm();
+
+// --- 期間サブフォルダ付き出力先を決定 ---------------------------------
+
+const periodFolder = targetPeriod.folderName || 'unknown';
+const resolvedOutputDir = path.join(profile.outputDir, periodFolder);
+const descriptionOutputPath = path.join(resolvedOutputDir, 'description.txt');
+
 const payload = {
   generatedAt: new Date().toISOString(),
   sourceCsv: path.relative(projectRoot, csvInputPath).replaceAll(path.sep, '/'),
   targetPeriod,
   bgmPublicPath,
+  resolvedOutputDir: path.relative(projectRoot, resolvedOutputDir).replaceAll(path.sep, '/'),
   profile: {
     id: profile.id,
     title: profile.title,
-    subtitle: profile.subtitle,
-    thumbnailTitle: profile.thumbnailTitle,
-    thumbnailSubtitle: profile.thumbnailSubtitle
+    subtitle: profile.subtitle
   },
   videos,
   channels,
@@ -331,9 +354,16 @@ const payload = {
 };
 
 mkdirSync(outputDir, {recursive: true});
-mkdirSync(path.dirname(descriptionOutputPath), {recursive: true});
+mkdirSync(resolvedOutputDir, {recursive: true});
 writeFileSync(outputPath, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
 writeFileSync(descriptionOutputPath, buildDescription(videos, targetPeriod), 'utf8');
 
+// youtube_results.csv を出力フォルダにコピー
+if (existsSync(csvInputPath)) {
+  const csvOutputPath = path.join(resolvedOutputDir, path.basename(csvInputPath));
+  copyFileSync(csvInputPath, csvOutputPath);
+  console.log(`Copied ${path.relative(projectRoot, csvOutputPath).replaceAll(path.sep, '/')}`);
+}
+
 console.log(`Prepared ${videos.length} Long videos`);
-console.log(`Wrote ${path.relative(projectRoot, descriptionOutputPath).replaceAll(path.sep, '/')}`);
+console.log(`Output: ${path.relative(projectRoot, resolvedOutputDir).replaceAll(path.sep, '/')}`);

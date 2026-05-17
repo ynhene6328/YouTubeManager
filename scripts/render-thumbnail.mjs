@@ -1,6 +1,9 @@
 /**
  * Render the Thumbnail composition to PNG.
  * Usage: node scripts/render-thumbnail.mjs [--profile <name>]
+ *
+ * prepare-data.mjs が生成した videos.generated.json 内の
+ * resolvedOutputDir を読み取って出力先を決定する。
  */
 import {existsSync, readFileSync} from 'node:fs';
 import path from 'node:path';
@@ -21,21 +24,22 @@ const parseProfileArg = () => {
 };
 
 const profileName = parseProfileArg();
-const profilePath = path.join(projectRoot, 'profiles', `${profileName}.json`);
-
-if (!existsSync(profilePath)) {
-  throw new Error(`Profile not found: ${profilePath}`);
-}
-
-const profile = JSON.parse(readFileSync(profilePath, 'utf8'));
-const outputDir = path.resolve(projectRoot, profile.outputDir ?? `out/${profileName}`);
-const outputFile = path.join(outputDir, 'thumbnail.png');
 
 // Run prepare:data first
 execSync(`node scripts/prepare-data.mjs --profile ${profileName}`, {
   cwd: projectRoot,
   stdio: 'inherit'
 });
+
+// Read the resolved output dir from the generated data
+const generatedDataPath = path.join(projectRoot, 'src', 'data', 'videos.generated.json');
+if (!existsSync(generatedDataPath)) {
+  throw new Error(`Generated data not found: ${generatedDataPath}`);
+}
+
+const generatedData = JSON.parse(readFileSync(generatedDataPath, 'utf8'));
+const resolvedOutputDir = path.resolve(projectRoot, generatedData.resolvedOutputDir);
+const outputFile = path.join(resolvedOutputDir, 'thumbnail.png');
 
 // Render the thumbnail
 execSync(

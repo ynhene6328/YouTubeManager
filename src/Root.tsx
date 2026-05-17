@@ -1,6 +1,6 @@
 import {Composition} from 'remotion';
 import data from './data/videos.generated.json';
-import {Thumbnail, ThumbnailVideo} from './compositions/Thumbnail';
+import {getThumbnailComponent, ThumbnailVideo} from './compositions/thumbnails';
 import {YouTubeDigest} from './compositions/YouTubeDigest';
 import {VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH} from './constants/video';
 import {getTimeline} from './utils/timeline';
@@ -9,6 +9,7 @@ import './styles.css';
 
 const preparedData = data as PreparedData;
 const timeline = getTimeline(preparedData.videos.length);
+const ThumbnailComponent = getThumbnailComponent(preparedData.profile.id);
 const thumbnailVideos: ThumbnailVideo[] = [...preparedData.videos]
   .sort((a, b) => b.viewCount - a.viewCount)
   .slice(0, 5)
@@ -32,16 +33,12 @@ export const Root = () => {
       />
       <Composition
         id="Thumbnail"
-        component={Thumbnail}
+        component={ThumbnailComponent}
         durationInFrames={1}
         fps={VIDEO_FPS}
         width={1280}
         height={720}
-        defaultProps={{
-          videos: thumbnailVideos,
-          thumbnailTitle: preparedData.profile.thumbnailTitle,
-          thumbnailSubtitle: preparedData.profile.thumbnailSubtitle
-        }}
+        defaultProps={{videos: thumbnailVideos}}
       />
     </>
   );

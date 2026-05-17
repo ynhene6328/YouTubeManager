@@ -11,19 +11,15 @@ $ErrorActionPreference = "Stop"
 $ProjectRoot = Resolve-Path (Join-Path $PSScriptRoot "..")
 Set-Location $ProjectRoot
 
-# Load profile to resolve paths
-$ProfilePath = Join-Path $ProjectRoot "profiles" "$Profile.json"
+# Load profile to resolve channels CSV path
+$ProfilePath = Join-Path $ProjectRoot "profiles\$Profile.json"
 if (-not (Test-Path $ProfilePath)) {
   throw "Profile not found: $ProfilePath"
 }
-$ProfileData = Get-Content $ProfilePath -Raw | ConvertFrom-Json
+$ProfileData = Get-Content $ProfilePath -Raw -Encoding UTF8 | ConvertFrom-Json
 $ChannelsCsv = $ProfileData.channelsCsv
 if (-not $ChannelsCsv) {
   $ChannelsCsv = "profiles/$Profile/channels.csv"
-}
-$OutputDir = $ProfileData.outputDir
-if (-not $OutputDir) {
-  $OutputDir = "out/$Profile"
 }
 $OutputCsv = "youtube_results.csv"
 
@@ -59,8 +55,10 @@ node scripts/render.mjs --profile $Profile
 Write-Host "3/3 Rendering thumbnail PNG..."
 node scripts/render-thumbnail.mjs --profile $Profile
 
+# Read the resolved output dir from generated data
+$GeneratedData = Get-Content "src\data\videos.generated.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+$ResolvedOutputDir = $GeneratedData.resolvedOutputDir
+
 Write-Host ""
 Write-Host "Done."
-Write-Host "Video: $OutputDir\$Profile-youtube-digest.mp4"
-Write-Host "Description: $OutputDir\description.txt"
-Write-Host "Thumbnail: $OutputDir\thumbnail.png"
+Write-Host "Output: $ResolvedOutputDir"

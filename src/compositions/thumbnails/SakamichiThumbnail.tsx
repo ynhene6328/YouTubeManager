@@ -1,16 +1,5 @@
 import {AbsoluteFill, Img, random} from 'remotion';
-
-export type ThumbnailVideo = {
-  id: string;
-  title: string;
-  viewCount: number;
-};
-
-type Props = {
-  videos: ThumbnailVideo[];
-  thumbnailTitle: string;
-  thumbnailSubtitle: string;
-};
+import {ThumbnailProps} from './types';
 
 const WIDTH = 1280;
 const HEIGHT = 720;
@@ -25,7 +14,7 @@ const FIXED_LAYOUTS = [
   {left: 714, top: 398, scale: 1.02}
 ];
 
-const getImageLayout = (video: ThumbnailVideo, index: number) => {
+const getImageLayout = (video: ThumbnailProps['videos'][number], index: number) => {
   const seed = `${video.id}-${index}`;
   const base = FIXED_LAYOUTS[index % FIXED_LAYOUTS.length];
   const rotate = -5 + random(`${seed}-rotate`) * 10;
@@ -38,7 +27,7 @@ const getImageLayout = (video: ThumbnailVideo, index: number) => {
   };
 };
 
-export const Thumbnail = ({videos, thumbnailTitle, thumbnailSubtitle}: Props) => {
+export const SakamichiThumbnail = ({videos}: ThumbnailProps) => {
   const topVideos = videos.slice(0, 5);
 
   return (
@@ -106,7 +95,7 @@ export const Thumbnail = ({videos, thumbnailTitle, thumbnailSubtitle}: Props) =>
             textShadow: '0 4px 18px rgba(255,255,255,0.95), 0 1px 0 rgba(255,255,255,0.9)'
           }}
         >
-          {thumbnailTitle}
+          現役 &amp; OG
         </div>
         <div
           style={{
@@ -119,7 +108,39 @@ export const Thumbnail = ({videos, thumbnailTitle, thumbnailSubtitle}: Props) =>
             textShadow: '0 4px 18px rgba(255,255,255,0.95), 0 1px 0 rgba(255,255,255,0.9)'
           }}
         >
-          {thumbnailSubtitle}
+          YouTube更新を再生数順で振り返る
+        </div>
+      </AbsoluteFill>
+
+{/* --- 追加：最前面の巨大テキスト --- */}
+      <AbsoluteFill
+        style={{
+          alignItems: 'center',
+          justifyContent: 'center',
+          pointerEvents: 'none', // 下の要素の操作を邪魔しないように設定
+          transform: 'translateY(20px)'
+        }}
+      >
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            color: 'white',
+            fontSize: 330, // 画面サイズ(1280)から3割程度はみ出る巨大サイズ
+            fontWeight: 900,
+            lineHeight: 0.9, // 上下の隙間を詰める
+            whiteSpace: 'nowrap',
+            textShadow: '0 10px 40px rgba(0,0,0,0.3), 0 0 20px rgba(0,0,0,0.4)' // 黒のぼかし影
+          }}
+        >
+          <div>
+            今週<span style={{ fontSize: '0.5em' }}>の</span>坂道
+          </div>
+          <div style={{ height: 160 }} />
+          <div>
+            YouTube
+          </div>
         </div>
       </AbsoluteFill>
     </AbsoluteFill>

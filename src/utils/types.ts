@@ -16,8 +16,6 @@ export type ProfileConfig = {
   id: string;
   title: string;
   subtitle: string;
-  thumbnailTitle: string;
-  thumbnailSubtitle: string;
 };
 
 export type PreparedData = {
@@ -27,8 +25,10 @@ export type PreparedData = {
     start: string;
     end: string;
     label: string;
+    folderName: string;
   };
   bgmPublicPath?: string | null;
+  resolvedOutputDir: string;
   profile: ProfileConfig;
   videos: VideoItem[];
   channels: string[];
