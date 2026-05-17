@@ -5,8 +5,7 @@ import {
   GRID_COLUMNS,
   GRID_GAP,
   GRID_TOP_PADDING,
-  GRID_VISIBLE_ROWS,
-  LIST_HOLD_FRAMES
+  GRID_VISIBLE_ROWS
 } from '../constants/video';
 import {VideoItem} from '../utils/types';
 import {VideoCard} from './VideoCard';
@@ -23,7 +22,7 @@ export const ListingPhase = ({videos, durationInFrames}: Props) => {
   const maxScroll = scrollableRows * (GRID_CARD_HEIGHT + GRID_GAP);
   const shouldScroll = videos.length > GRID_COLUMNS * GRID_VISIBLE_ROWS;
   const scrollY = shouldScroll
-    ? interpolate(frame, [LIST_HOLD_FRAMES, durationInFrames - LIST_HOLD_FRAMES], [0, -maxScroll], {
+    ? interpolate(frame, [0, durationInFrames], [0, -maxScroll], {
         extrapolateLeft: 'clamp',
         extrapolateRight: 'clamp'
       })

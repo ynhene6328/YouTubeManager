@@ -58,6 +58,10 @@ node scripts/render-thumbnail.mjs --profile $Profile
 # Read the resolved output dir from generated data
 $GeneratedData = Get-Content "src\data\videos.generated.json" -Raw -Encoding UTF8 | ConvertFrom-Json
 $ResolvedOutputDir = $GeneratedData.resolvedOutputDir
+Write-Host "Video: $ResolvedOutputDir\$Profile-youtube-digest.mp4"
+Write-Host "Description: $ResolvedOutputDir\description.txt"
+Write-Host "Title: $ResolvedOutputDir\title.txt"
+Write-Host "Thumbnail: $ResolvedOutputDir\thumbnail.png"
 
 Write-Host ""
 Write-Host "Done."

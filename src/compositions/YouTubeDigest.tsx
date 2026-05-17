@@ -3,7 +3,7 @@ import {BGM_FADE_IN_FRAMES, BGM_VOLUME} from '../constants/video';
 import {Ending} from '../components/Ending';
 import {ListingPhase} from '../components/ListingPhase';
 import {Opening} from '../components/Opening';
-import {RankingIntro} from '../components/RankingIntro';
+
 import {SpotlightPhase} from '../components/SpotlightPhase';
 import {getTargetPeriod} from '../utils/format';
 import {getTimeline} from '../utils/timeline';
@@ -37,9 +37,6 @@ export const YouTubeDigest = ({data}: Props) => {
         <ListingPhase videos={data.videos} durationInFrames={timeline.listFrames} />
       </Sequence>
 
-      <Sequence from={rankingIntroStart} durationInFrames={timeline.rankingIntroFrames}>
-        <RankingIntro durationInFrames={timeline.rankingIntroFrames} targetPeriod={targetPeriod} />
-      </Sequence>
 
       <Sequence from={spotlightStart} durationInFrames={timeline.spotlightFrames}>
         <SpotlightPhase videos={data.videos} targetPeriod={targetPeriod} />

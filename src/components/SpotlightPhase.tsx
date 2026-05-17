@@ -56,7 +56,7 @@ export const SpotlightPhase = ({videos, targetPeriod}: Props) => {
           <h2 className="spotlightTitle">{video.title}</h2>
         </section>
       </div>
-      {targetPeriod ? <div className="spotlightPeriod">{targetPeriod}</div> : null}
+      {targetPeriod ? <div className="spotlightPeriod">今週の再生数ランキング　{targetPeriod}</div> : null}
     </AbsoluteFill>
   );
 };

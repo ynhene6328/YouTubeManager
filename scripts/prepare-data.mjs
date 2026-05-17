@@ -31,6 +31,7 @@ const loadProfile = (profileName) => {
     title: raw.title ?? '',
     subtitle: raw.subtitle ?? '',
     descriptionHeader: raw.descriptionHeader ?? '',
+    uploadTitle: raw.uploadTitle ?? '',
     outputDir: path.resolve(projectRoot, raw.outputDir ?? `out/${profileName}`)
   };
 };
@@ -278,6 +279,13 @@ const buildDescription = (videos, period) => {
   return `${lines.join('\n').trimEnd()}\n`;
 };
 
+const buildTitle = (period) => {
+  if (!profile.uploadTitle) return '';
+  return profile.uploadTitle
+    .replace('{start}', period.start)
+    .replace('{end}', period.end) + '\n';
+};
+
 // --- Main --------------------------------------------------------------
 
 if (!existsSync(csvInputPath)) {
@@ -336,6 +344,7 @@ const bgmPublicPath = copyBgm();
 const periodFolder = targetPeriod.folderName || 'unknown';
 const resolvedOutputDir = path.join(profile.outputDir, periodFolder);
 const descriptionOutputPath = path.join(resolvedOutputDir, 'description.txt');
+const titleOutputPath = path.join(resolvedOutputDir, 'title.txt');
 
 const payload = {
   generatedAt: new Date().toISOString(),
@@ -357,6 +366,9 @@ mkdirSync(outputDir, {recursive: true});
 mkdirSync(resolvedOutputDir, {recursive: true});
 writeFileSync(outputPath, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
 writeFileSync(descriptionOutputPath, buildDescription(videos, targetPeriod), 'utf8');
+if (profile.uploadTitle) {
+  writeFileSync(titleOutputPath, buildTitle(targetPeriod), 'utf8');
+}
 
 // youtube_results.csv を出力フォルダにコピー
 if (existsSync(csvInputPath)) {
