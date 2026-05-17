@@ -1,7 +1,7 @@
 import {Composition} from 'remotion';
 import data from './data/videos.generated.json';
 import {Thumbnail, ThumbnailVideo} from './compositions/Thumbnail';
-import {SakamichiYouTubeDigest} from './compositions/SakamichiYouTubeDigest';
+import {YouTubeDigest} from './compositions/YouTubeDigest';
 import {VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH} from './constants/video';
 import {getTimeline} from './utils/timeline';
 import {PreparedData} from './utils/types';
@@ -22,8 +22,8 @@ export const Root = () => {
   return (
     <>
       <Composition
-        id="SakamichiYouTubeDigest"
-        component={SakamichiYouTubeDigest}
+        id="YouTubeDigest"
+        component={YouTubeDigest}
         durationInFrames={timeline.totalFrames}
         fps={VIDEO_FPS}
         width={VIDEO_WIDTH}
@@ -37,7 +37,11 @@ export const Root = () => {
         fps={VIDEO_FPS}
         width={1280}
         height={720}
-        defaultProps={{videos: thumbnailVideos}}
+        defaultProps={{
+          videos: thumbnailVideos,
+          thumbnailTitle: preparedData.profile.thumbnailTitle,
+          thumbnailSubtitle: preparedData.profile.thumbnailSubtitle
+        }}
       />
     </>
   );

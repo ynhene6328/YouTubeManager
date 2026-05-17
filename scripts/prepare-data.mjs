@@ -4,15 +4,57 @@ import {fileURLToPath} from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(__dirname, '..');
-const inputArg = process.argv[2] ?? 'youtube_results.csv';
-const inputPath = path.resolve(projectRoot, inputArg);
+
+// --- Profile loading ---------------------------------------------------
+
+const DEFAULT_PROFILE = 'sakamichi';
+
+const parseProfileArg = () => {
+  const idx = process.argv.indexOf('--profile');
+  if (idx !== -1 && process.argv[idx + 1]) {
+    return process.argv[idx + 1];
+  }
+  return DEFAULT_PROFILE;
+};
+
+const loadProfile = (profileName) => {
+  const profilePath = path.resolve(projectRoot, 'profiles', `${profileName}.json`);
+  if (!existsSync(profilePath)) {
+    throw new Error(`Profile not found: ${profilePath}`);
+  }
+
+  const raw = JSON.parse(readFileSync(profilePath, 'utf8'));
+
+  return {
+    id: raw.id ?? profileName,
+    channelsCsv: path.resolve(projectRoot, raw.channelsCsv ?? `profiles/${profileName}/channels.csv`),
+    title: raw.title ?? '',
+    subtitle: raw.subtitle ?? '',
+    thumbnailTitle: raw.thumbnailTitle ?? '',
+    thumbnailSubtitle: raw.thumbnailSubtitle ?? '',
+    descriptionHeader: raw.descriptionHeader ?? '',
+    outputDir: path.resolve(projectRoot, raw.outputDir ?? `out/${profileName}`)
+  };
+};
+
+const profileName = parseProfileArg();
+const profile = loadProfile(profileName);
+
+// --- Paths (resolved from profile) ------------------------------------
+
+const inputArg = process.argv.find((arg, i) => i > 1 && !arg.startsWith('--') && process.argv[i - 1] !== '--profile');
+const inputPath = inputArg ? path.resolve(projectRoot, inputArg) : null;
+const csvInputPath = inputPath ?? path.resolve(projectRoot, 'youtube_results.csv');
+
 const outputDir = path.join(projectRoot, 'src', 'data');
 const outputPath = path.join(outputDir, 'videos.generated.json');
-const descriptionOutputPath = path.join(projectRoot, 'out', 'description.txt');
+const descriptionOutputPath = path.join(profile.outputDir, 'description.txt');
 const thumbnailOutputDir = path.join(projectRoot, 'public', 'thumbnails');
 const musicSourcePath = path.join(projectRoot, 'music', 'Morning.mp3');
 const musicOutputDir = path.join(projectRoot, 'public', 'music');
 const musicOutputPath = path.join(musicOutputDir, 'Morning.mp3');
+
+// --- CSV parsing -------------------------------------------------------
 
 const headerAliases = {
   channelUrl: ['チャンネルURL', 'channelUrl', 'channel_url'],
@@ -193,8 +235,14 @@ const getChannelGroups = (videos) => {
 };
 
 const buildDescription = (videos, period) => {
+  const headerText = profile.descriptionHeader
+    ? profile.descriptionHeader
+        .replace('{start}', period.start)
+        .replace('{end}', period.end)
+    : `${period.start}～${period.end}に投稿された動画のまとめです。`;
+
   const lines = [
-    `坂道グループ(乃木坂46、櫻坂46、日向坂46)関連の${period.start}～${period.end}に投稿された動画のまとめです。`,
+    headerText,
     '',
     '紹介している動画とチャンネルは以下です。',
     ''
@@ -213,15 +261,19 @@ const buildDescription = (videos, period) => {
   return `${lines.join('\n').trimEnd()}\n`;
 };
 
-if (!existsSync(inputPath)) {
-  throw new Error(`CSV file not found: ${inputPath}`);
+// --- Main --------------------------------------------------------------
+
+if (!existsSync(csvInputPath)) {
+  throw new Error(`CSV file not found: ${csvInputPath}`);
 }
 
-const csvText = readFileSync(inputPath, 'utf8').replace(/^\uFEFF/, '');
+console.log(`Profile: ${profile.id}`);
+
+const csvText = readFileSync(csvInputPath, 'utf8').replace(/^\uFEFF/, '');
 const [headers, ...rows] = parseCsv(csvText);
 
 if (!headers?.length) {
-  throw new Error(`CSV header is missing: ${inputPath}`);
+  throw new Error(`CSV header is missing: ${csvInputPath}`);
 }
 
 const records = rows.map((row) =>
@@ -263,9 +315,16 @@ const targetPeriod = getTargetPeriod(videos);
 const bgmPublicPath = copyBgm();
 const payload = {
   generatedAt: new Date().toISOString(),
-  sourceCsv: path.relative(projectRoot, inputPath).replaceAll(path.sep, '/'),
+  sourceCsv: path.relative(projectRoot, csvInputPath).replaceAll(path.sep, '/'),
   targetPeriod,
   bgmPublicPath,
+  profile: {
+    id: profile.id,
+    title: profile.title,
+    subtitle: profile.subtitle,
+    thumbnailTitle: profile.thumbnailTitle,
+    thumbnailSubtitle: profile.thumbnailSubtitle
+  },
   videos,
   channels,
   channelUrls
@@ -276,5 +335,5 @@ mkdirSync(path.dirname(descriptionOutputPath), {recursive: true});
 writeFileSync(outputPath, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
 writeFileSync(descriptionOutputPath, buildDescription(videos, targetPeriod), 'utf8');
 
-console.log(`Prepared ${videos.length} Long videos from ${inputArg}`);
+console.log(`Prepared ${videos.length} Long videos`);
 console.log(`Wrote ${path.relative(projectRoot, descriptionOutputPath).replaceAll(path.sep, '/')}`);

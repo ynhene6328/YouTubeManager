@@ -1,0 +1,10 @@
+{
+  "id": "sakamichi",
+  "channelsCsv": "profiles/sakamichi/channels.csv",
+  "title": "坂道グループ YouTube投稿まとめ",
+  "subtitle": "Recent uploads and most viewed videos",
+  "thumbnailTitle": "現役 & OG",
+  "thumbnailSubtitle": "YouTube更新を再生数順で振り返る",
+  "descriptionHeader": "坂道グループ(乃木坂46、櫻坂46、日向坂46)関連の{start}～{end}に投稿された動画のまとめです。",
+  "outputDir": "out/sakamichi"
+}

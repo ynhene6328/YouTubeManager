@@ -13,7 +13,7 @@ type Props = {
   data: PreparedData;
 };
 
-export const SakamichiYouTubeDigest = ({data}: Props) => {
+export const YouTubeDigest = ({data}: Props) => {
   const timeline = getTimeline(data.videos.length);
   const rankingIntroStart = timeline.openingFrames + timeline.listFrames;
   const spotlightStart = rankingIntroStart + timeline.rankingIntroFrames;
@@ -30,7 +30,7 @@ export const SakamichiYouTubeDigest = ({data}: Props) => {
       {data.bgmPublicPath ? <Audio loop src={staticFile(data.bgmPublicPath)} volume={getBgmVolume} /> : null}
 
       <Sequence durationInFrames={timeline.openingFrames}>
-        <Opening durationInFrames={timeline.openingFrames} targetPeriod={targetPeriod} />
+        <Opening durationInFrames={timeline.openingFrames} targetPeriod={targetPeriod} title={data.profile.title} subtitle={data.profile.subtitle} />
       </Sequence>
 
       <Sequence from={timeline.openingFrames} durationInFrames={timeline.listFrames}>

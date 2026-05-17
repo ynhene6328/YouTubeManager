@@ -10,3 +10,6 @@ temp/
 __pycache__/
 
 .env
+
+youtube_results.csv
+src/data/videos.generated.json

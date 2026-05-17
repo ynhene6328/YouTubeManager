@@ -2,8 +2,7 @@ param(
   [Parameter(Mandatory = $true)]
   [string]$BaseDate,
 
-  [string]$InputCsv = "channels.csv",
-  [string]$OutputCsv = "youtube_results.csv",
+  [string]$Profile = "sakamichi",
   [int]$Days = 7,
   [string]$Timezone = "Asia/Tokyo"
 )
@@ -11,6 +10,22 @@ param(
 $ErrorActionPreference = "Stop"
 $ProjectRoot = Resolve-Path (Join-Path $PSScriptRoot "..")
 Set-Location $ProjectRoot
+
+# Load profile to resolve paths
+$ProfilePath = Join-Path $ProjectRoot "profiles" "$Profile.json"
+if (-not (Test-Path $ProfilePath)) {
+  throw "Profile not found: $ProfilePath"
+}
+$ProfileData = Get-Content $ProfilePath -Raw | ConvertFrom-Json
+$ChannelsCsv = $ProfileData.channelsCsv
+if (-not $ChannelsCsv) {
+  $ChannelsCsv = "profiles/$Profile/channels.csv"
+}
+$OutputDir = $ProfileData.outputDir
+if (-not $OutputDir) {
+  $OutputDir = "out/$Profile"
+}
+$OutputCsv = "youtube_results.csv"
 
 $PythonCommand = $null
 if ($env:PYTHON -and (Test-Path $env:PYTHON)) {
@@ -23,6 +38,9 @@ if ($env:PYTHON -and (Test-Path $env:PYTHON)) {
   throw "Python was not found. Set PYTHON, install python.exe, or install the py launcher."
 }
 
+Write-Host "Profile: $Profile"
+Write-Host ""
+
 Write-Host "1/3 Collecting YouTube videos..."
 $PythonArgs = @()
 if ($PythonCommand.Length -gt 1) {
@@ -32,16 +50,17 @@ if ($PythonCommand.Length -gt 1) {
   --base-date $BaseDate `
   --days $Days `
   --timezone $Timezone `
-  --input $InputCsv `
+  --input $ChannelsCsv `
   --output $OutputCsv
 
 Write-Host "2/3 Rendering MP4 and description text..."
-npm.cmd run render
+node scripts/render.mjs --profile $Profile
 
 Write-Host "3/3 Rendering thumbnail PNG..."
-npm.cmd run thumbnail
+node scripts/render-thumbnail.mjs --profile $Profile
 
+Write-Host ""
 Write-Host "Done."
-Write-Host "Video: out\sakamichi-youtube-digest.mp4"
-Write-Host "Description: out\description.txt"
-Write-Host "Thumbnail: out\thumbnail.png"
+Write-Host "Video: $OutputDir\$Profile-youtube-digest.mp4"
+Write-Host "Description: $OutputDir\description.txt"
+Write-Host "Thumbnail: $OutputDir\thumbnail.png"

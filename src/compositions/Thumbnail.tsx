@@ -8,6 +8,8 @@ export type ThumbnailVideo = {
 
 type Props = {
   videos: ThumbnailVideo[];
+  thumbnailTitle: string;
+  thumbnailSubtitle: string;
 };
 
 const WIDTH = 1280;
@@ -36,7 +38,7 @@ const getImageLayout = (video: ThumbnailVideo, index: number) => {
   };
 };
 
-export const Thumbnail = ({videos}: Props) => {
+export const Thumbnail = ({videos, thumbnailTitle, thumbnailSubtitle}: Props) => {
   const topVideos = videos.slice(0, 5);
 
   return (
@@ -104,7 +106,7 @@ export const Thumbnail = ({videos}: Props) => {
             textShadow: '0 4px 18px rgba(255,255,255,0.95), 0 1px 0 rgba(255,255,255,0.9)'
           }}
         >
-          現役 &amp; OG
+          {thumbnailTitle}
         </div>
         <div
           style={{
@@ -117,7 +119,7 @@ export const Thumbnail = ({videos}: Props) => {
             textShadow: '0 4px 18px rgba(255,255,255,0.95), 0 1px 0 rgba(255,255,255,0.9)'
           }}
         >
-          YouTube更新を再生数順で振り返る
+          {thumbnailSubtitle}
         </div>
       </AbsoluteFill>
     </AbsoluteFill>

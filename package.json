@@ -1,13 +1,13 @@
 {
   "name": "youtube-manager",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "prepare:data": "node scripts/prepare-data.mjs youtube_results.csv",
+    "prepare:data": "node scripts/prepare-data.mjs",
     "preview": "npm run prepare:data && remotion studio src/index.ts",
-    "render": "npm run prepare:data && remotion render src/index.ts SakamichiYouTubeDigest out/sakamichi-youtube-digest.mp4 --codec h264 --pixel-format yuv420p",
-    "thumbnail": "npm run prepare:data && remotion still src/index.ts Thumbnail out/thumbnail.png --image-format=png",
+    "render": "node scripts/render.mjs",
+    "thumbnail": "node scripts/render-thumbnail.mjs",
     "build:weekly": "powershell -ExecutionPolicy Bypass -File scripts/run-weekly.ps1"
   },
   "dependencies": {

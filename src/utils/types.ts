@@ -12,6 +12,14 @@ export type VideoItem = {
   thumbnailPublicPath: string | null;
 };
 
+export type ProfileConfig = {
+  id: string;
+  title: string;
+  subtitle: string;
+  thumbnailTitle: string;
+  thumbnailSubtitle: string;
+};
+
 export type PreparedData = {
   generatedAt: string;
   sourceCsv: string;
@@ -21,6 +29,7 @@ export type PreparedData = {
     label: string;
   };
   bgmPublicPath?: string | null;
+  profile: ProfileConfig;
   videos: VideoItem[];
   channels: string[];
   channelUrls?: Record<string, string>;
