@@ -1,0 +1,9 @@
+{
+  "id": "kokumin",
+  "channelsCsv": "profiles/kokumin/channels.csv",
+  "title": "国民民主党 YouTube投稿まとめ",
+  "subtitle": "Recent uploads and most viewed videos",
+  "descriptionHeader": "国民民主党関連チャンネルで{start}～{end}に投稿された動画のまとめです。",
+  "uploadTitle": "【国民民主党】YouTube再生回数ランキング[{start}-{end}]",
+  "outputDir": "out/kokumin"
+}

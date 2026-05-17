@@ -16,7 +16,7 @@
 
 - 一括実行
 ```
-npm.cmd run build:weekly -- -BaseDate 2026-04-27
+npm.cmd run build:weekly -- -BaseDate 2026-05-11 -Profile sakamichi
 ```
 - Analyzerのみ実行
 ```

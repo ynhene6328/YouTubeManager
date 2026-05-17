@@ -38,7 +38,11 @@ export const Root = () => {
         fps={VIDEO_FPS}
         width={1280}
         height={720}
-        defaultProps={{videos: thumbnailVideos}}
+        defaultProps={{
+          videos: thumbnailVideos,
+          targetPeriod: preparedData.targetPeriod,
+          generatedAt: preparedData.generatedAt
+        }}
       />
     </>
   );

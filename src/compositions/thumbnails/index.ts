@@ -1,5 +1,6 @@
 import {ThumbnailComponent} from './types';
 import {SakamichiThumbnail} from './SakamichiThumbnail';
+import {KokuminThumbnail} from './KokuminThumbnail';
 
 /**
  * プロファイルIDごとのThumbnailコンポーネントレジストリ。
@@ -8,6 +9,7 @@ import {SakamichiThumbnail} from './SakamichiThumbnail';
  */
 export const thumbnailRegistry: Record<string, ThumbnailComponent> = {
   sakamichi: SakamichiThumbnail,
+  kokumin: KokuminThumbnail,
 };
 
 export const getThumbnailComponent = (profileId: string): ThumbnailComponent => {

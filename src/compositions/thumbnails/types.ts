@@ -8,6 +8,13 @@ export type ThumbnailVideo = {
 
 export type ThumbnailProps = {
   videos: ThumbnailVideo[];
+  targetPeriod?: {
+    start: string;
+    end: string;
+    label: string;
+    folderName: string;
+  };
+  generatedAt: string;
 };
 
 export type ThumbnailComponent = ComponentType<ThumbnailProps>;
