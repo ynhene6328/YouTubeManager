@@ -10,6 +10,9 @@ temp/
 __pycache__/
 
 .env
+config/*.local.json
+config/*secret*.json
+profiles/*secret*.json
 
 youtube_results.csv
 src/data/videos.generated.json

@@ -4,12 +4,23 @@ param(
 
   [string]$Profile = "sakamichi",
   [int]$Days = 7,
-  [string]$Timezone = "Asia/Tokyo"
+  [string]$Timezone = "Asia/Tokyo",
+  [switch]$Upload,
+  [string]$YouTubeConfig = "config/youtube.local.json",
+  [switch]$UploadDryRun
 )
 
 $ErrorActionPreference = "Stop"
 $ProjectRoot = Resolve-Path (Join-Path $PSScriptRoot "..")
 Set-Location $ProjectRoot
+
+function Assert-NativeCommandSucceeded {
+  param([string]$Step)
+
+  if ($LASTEXITCODE -ne 0) {
+    throw "$Step failed with exit code $LASTEXITCODE"
+  }
+}
 
 # Load profile to resolve channels CSV path
 $ProfilePath = Join-Path $ProjectRoot "profiles\$Profile.json"
@@ -48,12 +59,15 @@ if ($PythonCommand.Length -gt 1) {
   --timezone $Timezone `
   --input $ChannelsCsv `
   --output $OutputCsv
+Assert-NativeCommandSucceeded "Collecting YouTube videos"
 
 Write-Host "2/3 Rendering MP4 and description text..."
 node scripts/render.mjs --profile $Profile
+Assert-NativeCommandSucceeded "Rendering MP4 and description text"
 
 Write-Host "3/3 Rendering thumbnail PNG..."
 node scripts/render-thumbnail.mjs --profile $Profile
+Assert-NativeCommandSucceeded "Rendering thumbnail PNG"
 
 # Read the resolved output dir from generated data
 $GeneratedData = Get-Content "src\data\videos.generated.json" -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -62,6 +76,17 @@ Write-Host "Video: $ResolvedOutputDir\$Profile-youtube-digest.mp4"
 Write-Host "Description: $ResolvedOutputDir\description.txt"
 Write-Host "Title: $ResolvedOutputDir\title.txt"
 Write-Host "Thumbnail: $ResolvedOutputDir\thumbnail.png"
+
+if ($Upload -or $UploadDryRun) {
+  Write-Host ""
+  Write-Host "Uploading to YouTube..."
+  $UploadArgs = @("scripts/upload-youtube.mjs", "--profile", $Profile, "--config", $YouTubeConfig)
+  if ($UploadDryRun) {
+    $UploadArgs += "--dry-run"
+  }
+  node @UploadArgs
+  Assert-NativeCommandSucceeded "Uploading to YouTube"
+}
 
 Write-Host ""
 Write-Host "Done."

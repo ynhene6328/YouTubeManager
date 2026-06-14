@@ -8,10 +8,13 @@
     "preview": "npm run prepare:data && remotion studio src/index.ts",
     "render": "node scripts/render.mjs",
     "thumbnail": "node scripts/render-thumbnail.mjs",
+    "auth:youtube": "node scripts/auth-youtube.mjs",
+    "upload:youtube": "node scripts/upload-youtube.mjs",
     "build:weekly": "powershell -ExecutionPolicy Bypass -File scripts/run-weekly.ps1"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.279",
+    "googleapis": "^140.0.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "remotion": "^4.0.279"

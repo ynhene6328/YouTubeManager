@@ -1,0 +1,28 @@
+{
+  "profiles": {
+    "sakamichi": {
+      "channelId": "UCxxxxxxxxxxxxxxxxxxxxxx",
+      "clientId": "YOUR_OAUTH_CLIENT_ID.apps.googleusercontent.com",
+      "clientSecret": "YOUR_OAUTH_CLIENT_SECRET",
+      "refreshToken": "YOUR_REFRESH_TOKEN",
+      "defaults": {
+        "privacyStatus": "private",
+        "categoryId": "24",
+        "madeForKids": false,
+        "tags": ["youtube-digest"]
+      }
+    },
+    "kokumin": {
+      "channelId": "UCyyyyyyyyyyyyyyyyyyyyyy",
+      "clientId": "YOUR_OAUTH_CLIENT_ID.apps.googleusercontent.com",
+      "clientSecret": "YOUR_OAUTH_CLIENT_SECRET",
+      "refreshToken": "YOUR_REFRESH_TOKEN",
+      "defaults": {
+        "privacyStatus": "private",
+        "categoryId": "25",
+        "madeForKids": false,
+        "tags": ["youtube-digest"]
+      }
+    }
+  }
+}
